@@ -1,2 +1,2 @@
 Code Documentation:
-- [Question component] (./Question-Component)
+- [Question Component](https://github.com/cornell-dti/office-hours/wiki/Question-Component)
