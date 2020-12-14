@@ -8,10 +8,10 @@ There are several states for the component, and the most notable two are a boole
 
 ## Functions
 - componentDidUpdate
-/nParameters: prevProps: Props
-/nRuntime: O(1)
-/nReturns: None
-/ncomponentDidUpdate handles notifications for comments. It takes in the previous props that were passed down to the component in the last update and compares it to the latest props, specifically the comment properties contained in the question prop. If there was a TA comment or student comment added to the question, it creates a notification for the student or TA, respectively, assigned to that question.
+    - Parameters: prevProps: Props
+    - Runtime: O(1)
+    - Returns: None
+    - componentDidUpdate handles notifications for comments. It takes in the previous props that were passed down to the component in the last update and compares it to the latest props, specifically the comment properties contained in the question prop. If there was a TA comment or student comment added to the question, it creates a notification for the student or TA, respectively, assigned to that question.
 
 - getDisplayText
 Parameters: index: number
