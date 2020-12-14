@@ -6,6 +6,36 @@ The question component, SessionQuestion, takes in several props, most notably th
 
 There are several states for the component, and the most notable two are a boolean for if the user wants his/her location to be shown, as well as a boolean enabling a comment to be edited.
 
+## Rendering the Component
+In a hierarchy, the component looks as follows, with names **corresponding to className**.
+
+[`TopBar`]: Contains queue position, user info (**only** if the viewer is the asker or a TA), location, and the question itself
+- [`Order`]: Contains the position of the question in queue or displays '•••' if already assigned
+- [`LocationPin`]: Contains location icon, which when clicked, allows user to change their location by showing a textarea tag
+- [`QuestionInfo`]: Contains student information i.e. profile image and user information
+- [`Location`]: Only displays for TAs; shows the Zoom link or location of the student
+- [`RightBar`]: Has a comment button that enables the ability for students/TAs to comment
+
+<!-- End list -->
+
+[`CommentBox`]: A separate component containing the student and TA comments
+
+[`BottomBar`]: Contains the tags related to the question, as well as the time posted
+
+[`Buttons`]: Only shows for TAs, and contains a few buttons for TAs to handle student questions
+- [`Begin`]: Shows before question is assigned, allows TA to be assigned to question
+- [`Delete`]: Allows TA to remove question from queue if student does not show up 
+- [`Done`]: Allows TA to remove question from queue after question is finished
+- [`DotMenu`]: When clicked, allows TA to unassign himself/herself from the question
+
+<!-- End list -->
+
+[`CommentBox`]: Contains box for editing comments
+- [`CommentTopBar`]: Contains username, user profile
+- [`EditComment`]: Component that keeps track of multiple states: the previous comment and the new comment being written, so that the user can either edit the comment or cancel the edit
+
+<!-- End list -->
+
 ## Functions
 ### componentDidUpdate
 - Parameters: prevProps: Props
@@ -59,7 +89,7 @@ Shows/hides the text box allowing a user to update his/her location when the loc
 
 <!-- End list -->
 
-Updates the Firestore database to change a question to assigned when a TA decides to assign himself/herself to the user's question.\
+Updates the Firestore database to change a question to assigned when a TA decides to assign himself/herself to the user's question.
 
 ### studentNoShow
 - Parameters: None
