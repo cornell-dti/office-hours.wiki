@@ -7,10 +7,10 @@ The question component, SessionQuestion, takes in several props, most notably th
 There are several states for the component, and the most notable two are a boolean for if the user wants his/her location to be shown, as well as a boolean enabling a comment to be edited.
 
 ## Functions
-- componentDidUpdate
-    - Parameters: prevProps: Props
-    - Runtime: O(1)
-    - Returns: None
+### componentDidUpdate
+- Parameters: prevProps: Props
+- Runtime: O(1)
+- Returns: None
 
 <!-- End list -->
 
