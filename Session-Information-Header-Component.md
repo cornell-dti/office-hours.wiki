@@ -3,9 +3,9 @@
 The session information header component is displayed on the right side of the split view and it contains information about the selected office hour session such as the name, the number of people in the queue, the average wait time and the Zoom link. Depending on the type of office hours (virtual, hybrid, in person, review session) different links/messages are displayed in the Zoom link section of the information header.
 
 ## Props
-This component takes in the `isTA` prop that provides information about whether the user is a student or TA. It takes in props such as `assignedQuestion`, `myQuestion`, `virtualLocation` that provide information about the student’s question. It also takes in a function prop, `onUpdate()`, which is used to update the virtual location of the office hours when it gets edited by a TA.
+This component takes in the `isTA` prop that provides information about whether the user is a student or TA. It takes in `isOpen` which is a boolean that tells whether the session is still accepting new questions. It takes in props such as `assignedQuestion`, `myQuestion`, `virtualLocation` that provide information about the student’s question. It also takes in a function prop, `onUpdate()`, which is used to update the virtual location of the office hours when it gets edited by a TA.
 
-Other props: `callback`, `isOpen`, `isDesktop`, `session`, `user`, and `course`
+Other props: `callback`, `isDesktop`, `session`, `user`, and `course`
 
 ## State
 ### zoomLinkDisplay
