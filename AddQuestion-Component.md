@@ -20,12 +20,12 @@ This component keeps track of the following states:
 
 ## Add Question State Machine 
 ### **stage - state - state description** 
-10 - initial state - nothing selected, secondary & text fields locked \
-20 - primary selected - shows a single primary tag, unlocks secondary \
-30 - one or more secondary tags selected - unlocks location field \
-40 - location inputted - unlocks question field \
-50 - contents in question field - unlocks submit button \
-60 - Warning modal (replaces question modal) - toggles after submit if n minutes are left in queue
+**10 - initial state -** nothing selected, secondary & text fields locked \
+**20 - primary selected -** shows a single primary tag, unlocks secondary \
+**30 - one or more secondary tags selected -** unlocks location field \
+**40 - location inputted -** unlocks question field \
+**50 - contents in question field -** unlocks submit button \
+**60 - Warning modal (replaces question modal) -** toggles after submit if n minutes are left in queue
 
 ## State Machine Outline 
 
@@ -51,6 +51,20 @@ This component keeps track of the following states:
                                                                                                                            \/
                                                                                                                            60
 ```                    
+## Main Functions 
+`handlePrimarySelected`
 
 
+`handleSecondarySelected`
 
+
+`handleUpdateLocation`
+
+
+`handleUpdateQuestion`
+
+
+`addQuestion`
+
+
+`handleJoinClick`
