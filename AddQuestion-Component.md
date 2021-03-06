@@ -44,16 +44,24 @@ This component keeps track of the following states:
                                                                                  |    |____________________________________|
                                                                                  |_________________________________________|
                                                                                                                            |
-                                                                                                             office hours are almost over
                                                                                                                            |
+                                                                                                                           |
+                                                                                                             office hours are almost over
                                                                                                                            |
                                                                                                                            |
                                                                                                                            \/
                                                                                                                            60
 ```                    
 ## Main Functions 
-`handlePrimarySelected`
+`handlePrimarySelected` \
+Parameter: tag \
+Runtime: O(1) \
+Returns: None
 
+This function gets called when the student (un)selects a primary tag. It handles updating the states accordingly. 
+If the student is unselecting a primary tag, move back to stage 10 and set the primary tag state as undefined. 
+If the student is reselecting a different tag, update the primary tag state with the new tag. 
+If the student is selecting a tag for the first time 
 
 `handleSecondarySelected`
 
