@@ -3,9 +3,9 @@
 
 ## Props 
 This component takes in three props:
-1. `session` 
-2. `course` 
-3. `mobileBreakpoint` 
+1. `session`: contains information about the office hours session 
+2. `course`: contains information about the course
+3. `mobileBreakpoint`: size at which the view switches to mobile view 
 
 ## States 
 This component keeps track of the following states:
@@ -78,10 +78,14 @@ Parameter: event (React.ChangeEvent)\
 Runtime: O(1) \
 Returns: None
 
-This function gets called when the student is joining the queue of a hybrid office hour. If the queue is not a hybrid OH queue, th
+This function gets called when the student is joining the queue of a hybrid office hour. This function determines the new stage: if the students entered a location move the stage to 40 and update the location state.
 
-`handleUpdateQuestion`
+`handleUpdateQuestion`\
+Parameter: event (React.ChangeEvent)\
+Runtime: O(1) \
+Returns: None
 
+This function gets called when the question text box is edited. It updates the question state and sets the new stage to 50 if the student enters a question and if the student deletes the question they entered, the stage gets set to 40.
 
 `addQuestion`\
 Parameter: None \
