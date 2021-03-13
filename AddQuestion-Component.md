@@ -54,25 +54,44 @@ This component keeps track of the following states:
 ```                    
 ## Main Functions 
 `handlePrimarySelected` \
-Parameter: tag \
+Parameter: tag (FireTag) \
 Runtime: O(1) \
 Returns: None
 
 This function gets called when the student (un)selects a primary tag. It handles updating the states accordingly. 
 If the student is unselecting a primary tag, move back to stage 10 and set the primary tag state as undefined. 
-If the student is reselecting a different tag, update the primary tag state with the new tag. 
-If the student is selecting a tag for the first time 
+If the student is reselecting a different tag, update the primary tag state with the new tag, move to stage 20, and clear the location and question (to keep consistent with the state machine). 
+If the student is selecting a primary tag for the first time, move to stage 20 and update the primary tag.
 
-`handleSecondarySelected`
+`handleSecondarySelected`\
+Parameter: tag (FireTag)\
+Runtime: O(1) \
+Returns: None
 
+This function gets called when the student (un)selects a secondary tag. It handles updating the states accordingly. 
+If the student is unselecting a secondary tag, move back to stage 20 and set the secondary tag state as undefined. 
+If the student is reselecting a different tag, update the secondary tag state with the new tag, move to stage 30, and clear the location and question (to keep consistent with the state machine). 
+If the student is selecting a secondary tag for the first time, move to stage 30 and update the secondary tag.
 
-`handleUpdateLocation`
+`handleUpdateLocation`\
+Parameter: event (React.ChangeEvent)\
+Runtime: O(1) \
+Returns: None
 
+This function gets called when the student is joining the queue of a hybrid office hour. If the queue is not a hybrid OH queue, th
 
 `handleUpdateQuestion`
 
 
-`addQuestion`
+`addQuestion`\
+Parameter: None \
+Returns: None
 
+This function stores the question information (from the React states of this component) in the firebase. It stores information such as: askerID, sessionID, status, timeEntered, answererId, content, primaryTag, secondaryTag. 
 
-`handleJoinClick`
+`handleJoinClick`\
+Parameter: None \
+Runtime: O(1) \
+Returns: None
+
+If the office hours session is almost over, update the stage state to 60 (which displays a message letting the student know that the office hours session is almost over). Otherwise, call the `addQuestion` function.
