@@ -8,3 +8,12 @@ Notable states that are kept track of include prevQuestSet, which keeps track of
 [`StudentSessionView`]: The wrapper for the session
 - [`SessionNotification`]: View that displays only when user does not have notifications enabled and asks for user to enable notifications
 - [`SessionInformationHeader`]: Component that displays information about the session. This includes the time in which the session is held, the number of people ahead, and the zoom link (if applicable). 
+- [`SessionQuestionsContainer`]: Component that contains all of the questions for a session. 
+<!--End list-->
+## Functions
+### updateSessionProfile
+- Parameters: virtualLocation: string
+- Runtime: O(n)
+- Returns: none
+<!--End list-->
+Sets any questions that are assigned to have its answerer location property as the virtual location of the person who answers the question (e.g. a TA). 
