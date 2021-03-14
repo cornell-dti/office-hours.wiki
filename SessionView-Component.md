@@ -17,3 +17,9 @@ Notable states that are kept track of include prevQuestSet, which keeps track of
 - Returns: none
 <!--End list-->
 Sets any questions that are assigned to have its answerer location property as the virtual location of the person who answers the question (e.g. a TA). 
+### isOpen
+- Parameters: s: FireSession, interval: number
+- Runtime: O(1)
+- Returns: boolean
+<!--End list-->
+Checks if the current session is open. The interval gives a period of time before TAs and professors start answering questions in which users can add questions, so users who come early can put their questions in the queue before the session starts. It checks if the current time is between the start time, adjusted by the interval, and the end time.
