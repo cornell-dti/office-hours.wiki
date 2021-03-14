@@ -23,3 +23,26 @@ Sets any questions that are assigned to have its answerer location property as t
 - Returns: boolean
 <!--End list-->
 Checks if the current session is open. The interval gives a period of time before TAs and professors start answering questions in which users can add questions, so users who come early can put their questions in the queue before the session starts. It checks if the current time is between the start time, adjusted by the interval, and the end time.
+### isPast
+- Parameters: s: FireSession
+- Runtime: O(1)
+- Returns: boolean
+<!--End list-->
+Checks if the session is over based on the current time and the session's end time.
+### getOpeningTime
+- Parameters: s: FireSession, interval: number
+- Runtime: O(1)
+- Returns: Date
+<!--End list-->
+Returns a date object giving the time at which students can start adding questions in the queue. The interval determines how early before the official start time of the session students can start putting their questions.
+## Functions currently not in use (to the best of Jeremy's knowledge)
+### triggerUndo
+This function used to be called by the question component through an on click handler, but it is no longer called.
+### dismissUndo
+As triggerUndo is no longer called, dismissUndo has no current use as well.
+## Variables
+#### myQuestion
+Contains a user's question that was asked earliest and is either unresolved or currently assigned to a TA or professor.
+## Hook calls
+#### useEffect
+Whenever the useEffect hook is called, the function that is passed into it first checks to see if there are any new questions. If there are none, it returns. It then notifies any TAs and professors that new questions have been added to the queue. It then filters for a user's questions that a user has asked in the queue, and it gets the most recently asked question from these questions. It also sets the absent state, but as far as I (Jeremy) know, setting the absent state does not do anything currently.
