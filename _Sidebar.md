@@ -3,4 +3,4 @@
   - [Question Component](./Question-Component)
   - [Session Information Header Component](./Session-Information-Header-Component)
   - [Add Question Component](./AddQuestion-Component)
-  - [SessionView Component] (./SessionView-Component)
+  - [SessionView Component](./SessionView-Component)
