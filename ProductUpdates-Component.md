@@ -28,7 +28,7 @@ This value is retrieved using the useProductUpdate firehook that retrieves the m
 This value is retrieved using the useMyUser firehook that retrieves the current user.
 ```
 {
-	postId: string;
+    postId: string;
     title: string;
     description: string;
     listItems: string[];
@@ -44,8 +44,8 @@ There are two refs in this component, used to allow clicking off the product upd
 `seeAllRef` is a ref to the top level component of the product update modal.
 
 ## Component Hierarchy
-`ProductUpdates`
-|--`ProductUpdate` is the component for formatting and displaying the client-relevant data of a single product update
+`ProductUpdates`  
+|--`ProductUpdate` is the component for formatting and displaying the client-relevant data of a single product update  
 |--`ProductUpdatesModal` is the component for formatting and displaying, in a modal, all of the product updates. Also depends on ProductUpdate for formatting singular updates.
 
 ## Functions
