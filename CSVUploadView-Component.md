@@ -1,6 +1,10 @@
 # CSVUploadView Component
 
 ## Props 
+`onReturn`
+`course`
+`getAddedUsersList`
+`getMissingUsers`
 
 ## State
 
