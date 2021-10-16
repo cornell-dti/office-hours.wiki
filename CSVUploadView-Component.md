@@ -7,17 +7,18 @@ The following diagram outlines the steps of entering TAs/Professors using the CS
 ```
 Select a Format (Enter Professor/TA email(s) OR Upload CSV File)
                            |                        |
-                           |                        |
+                       next|                    next|
                            V                        V
                       Enter Emails               Upload CSV File
                            |                        |
                            |                        |
                            --------------------------
                                       |
-                                      |
+                                  next|
                                       V
                                View and Confirm
-
+                                      |
+                                    finish
 ```
 
 ## Props 
