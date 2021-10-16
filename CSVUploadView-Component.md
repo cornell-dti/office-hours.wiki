@@ -59,13 +59,13 @@ Runtime: O(1) \
 Returns: None \
 This function post processes the list of new users created during manual input. It does certain checks such as: Is the email field empty? Is the email a valid email? Is the role field equal to either 'TA' or 'Professor'. If any of these checks fail, an appropriate error message will be set. Otherwise the TAEmailList and professorEmailList states will be updated.
 
-`addNewCell` \
+`addNewCell`\
 Parameters: None \
 Runtime: O(1) \
 Returns: None \
 This function will be called when the add button in the new user table is clicked on. It will add a new empty user to the list of new users. This will cause the table to expand its size to include a new empty row. Once that row is filled in, the user info will be updated and it will no longer appear as a new empty user in the new user list. 
 
-`fileInput` \
+`fileInput`\
 Parameters: event \
 Runtime: O(1) \
 Returns: None \
@@ -77,19 +77,19 @@ Runtime: O(1) \
 Returns: true/false \
 This function matches the given email against a valid email regular expression. If the check passes, that means the email is a valid email and the function will return true. If the check doesn't pass that means that the email is not a valid email and the function will return false.
 
-`previous` \ 
+`previous` \
 Parameters: None \
 Runtime: O(1) \
 Returns: None \
 This function is called when the user clicks the back button during the process of adding new TAs/Professors. It updates the page index by subtracting 1.
 
-`next` \
+`next`\
 Parameters: None \
 Runtime: O(1) \
 Returns: None \
 This function is called when the user clicks the next button during the process of adding new TAs/Professors. It updates the page index by adding 1.
 
-`canClickNext` \ 
+`canClickNext` \
 Parameters: None \
 Runtime: O(1) \
 Returns: true/false \
