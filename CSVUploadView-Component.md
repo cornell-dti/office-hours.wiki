@@ -95,6 +95,14 @@ Runtime: O(1) \
 Returns: true/false \
 This function determines whether the user can click the next button. It checks if the required information has been entered for the page. If so, the user is allowed to proceed with the process (the function returns true to indicate this). Otherwise, the user is not allowed to proceed with the process (the function returns false to indicate this).
 
-`addTAandProfessors`
+`addTAandProfessors`\
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function adds the new professors/TAs by calling a firebase function: `importProfessorsOrTAsFromCSV`. Then it calls the function `getProfOrTAEmailList` 
 
-`getProfOrTAEmailList`
+`getProfOrTAEmailList`\
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function calls the props functions `getAddedUsersList` and `getMissingUsers` which are responsible for displaying the banners of added TAs/professors and pending users.
