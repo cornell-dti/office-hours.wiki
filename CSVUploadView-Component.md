@@ -53,17 +53,46 @@ Returns: None \
 This function is responsible for adding new users (using the manual input option). It retrieves the new user's email and role from the HTML event and it appends the new user to the list of new users and it updates the state.
 
 `processListOfUsers` \
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function post processes the list of new users created during manual input. It does certain checks such as: Is the email field empty? Is the email a valid email? Is the role field equal to either 'TA' or 'Professor'. If any of these checks fail, an appropriate error message will be set. Otherwise the TAEmailList and professorEmailList states will be updated.
 
+`addNewCell` \
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function will be called when the add button in the new user table is clicked on. It will add a new empty user to the list of new users. This will cause the table to expand its size to include a new empty row. Once that row is filled in, the user info will be updated and it will no longer appear as a new empty user in the new user list. 
 
-`addNewCell`
+`fileInput` \
+Parameters: event \
+Runtime: O(1) \
+Returns: None \
+This function is responsible for detecting the HTML event indicating that a new file is added. Then it updates the `selectedFile` state with the new CSV file that was just added. 
 
-`fileInput`
+`isValidEmail` \
+Parameters: email \
+Runtime: O(1) \
+Returns: true/false \
+This function matches the given email against a valid email regular expression. If the check passes, that means the email is a valid email and the function will return true. If the check doesn't pass that means that the email is not a valid email and the function will return false.
 
-`isValidEmail`
+`previous` \ 
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function is called when the user clicks the back button during the process of adding new TAs/Professors. It updates the page index by subtracting 1.
 
-`previous`
+`next` \
+Parameters: None \
+Runtime: O(1) \
+Returns: None \
+This function is called when the user clicks the next button during the process of adding new TAs/Professors. It updates the page index by adding 1.
 
-`next`
+`canClickNext` \ 
+Parameters: None \
+Runtime: O(1) \
+Returns: true/false \
+This function determines whether the user can click the next button. It checks if the required information has been entered for the page. If so, the user is allowed to proceed with the process (the function returns true to indicate this). Otherwise, the user is not allowed to proceed with the process (the function returns false to indicate this).
 
 `addTAandProfessors`
 
