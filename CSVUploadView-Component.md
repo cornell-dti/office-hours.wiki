@@ -40,13 +40,31 @@ Select a Format (Enter Professor/TA email(s) OR Upload CSV File)
 None 
 
 ## Functions 
-* `processCSV`
-* `handleUpdateUsers`
-* `processListOfUsers`
-* `addNewCell`
-* `fileInput`
-* `isValidEmail`
-* `previous`
-* `next`
-* `addTAandProfessors`
-* `getProfOrTAEmailList`
+`processCSV` \
+Parameters: None \
+Runtime: O(n) (where n is the number of rows in the CSV) \
+Returns: None \
+This function is responsible for parsing the selected CSV. It checks to see if the header of the CSV contains more than two rows. If it does it sets an appropriate error message and returns. Then it checks to see if the emails are valid emails. If they are not, it sets an appropriate error message and returns. If any specific row has more than two columns, an error message will be set and the function will return. Then, a TA and professor list will be created by filtering the list of new users for all the rows where the second column is equal to either 'Professor' or 'TA'. If the length of the ta and professor lists are not equal to the list of all new users, this means that not all entered users have valid roles and therefore an error message should be shown. Finally, we update the professor and TA emails state value. 
+
+`handleUpdateUsers` \
+Parameters: event, key \
+Runtime: O(1) \
+Returns: None \
+This function is responsible for adding new users (using the manual input option). It retrieves the new user's email and role from the HTML event and it appends the new user to the list of new users and it updates the state.
+
+`processListOfUsers` \
+
+
+`addNewCell`
+
+`fileInput`
+
+`isValidEmail`
+
+`previous`
+
+`next`
+
+`addTAandProfessors`
+
+`getProfOrTAEmailList`
