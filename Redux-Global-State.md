@@ -4,19 +4,19 @@ The Redux global state is the store for application state for QueueMeIn, utilizi
 ## Actions
 With redux-thunk, actions become functions that return asynchronous callback functions. When actions are called within a React component, the redux-thunk middleware then calls the actual callback functions and uses the Redux dispatch function to dispatch an action. Actions allow the state-updating logic to be refactored away from the React logic, and can have side effects unlike reducers. You can read more about thunks [here](https://redux.js.org/usage/writing-logic-thunks).    
 For the most part, because we do not have a formal backend in QMI and the majority of state-updating backend logic is centered around rxjs hooks rather than asynchronous API calls, the actions will be synchronous. To leave the door open to future asynchronous logic, we still use thunks.   
-In QueueMeIn, actions have types and data, with types stored in /src/redux/actions/Types.ts as exported constants. Each component of the top level global state has a set of actions, somewhat like api endpoints but for front-end state. Currently, the only component of the global state is user and authentication information, with the actions under /src/redux/actions/auth.ts.    There are currently two actions, updateUser and updateAuthStatus.
+In QueueMeIn, actions have types and data, with types stored in /src/redux/actions/Types.ts as exported constants. Each component of the top level global state has a set of actions, somewhat like api endpoints but for front-end state. Currently, the only component of the global state is user and authentication information, with the actions under /src/redux/actions/auth.ts. There are currently two actions, updateUser and updateAuthStatus.
 
 #### updateUser
-Description: Takes in a FireUser, and dispatches an UPDATE_USER action to the Redux store.
-Parameters: The user parameter of type FireUser | undefined.
-Returns: A callback function that dispatches the requisite action.
-Runtime: O(1)
+Description: Takes in a FireUser, and dispatches an UPDATE_USER action to the Redux store.    
+Parameters: The user parameter of type FireUser | undefined.    
+Returns: A callback function that dispatches the requisite action.    
+Runtime: O(1)    
 
 #### updateAuthStatus
-Description: Takes in an authState, and dispatches an UPDATE_AUTH action to the Redux store.
-Parameters: A single authState boolean that describes whether the user is currently authenticated.
-Returns: A callback function that dispatches the requisite action.
-Runtime: O(1)
+Description: Takes in an authState, and dispatches an UPDATE_AUTH action to the Redux store.   
+Parameters: A single authState boolean that describes whether the user is currently authenticated.   
+Returns: A callback function that dispatches the requisite action.   
+Runtime: O(1)   
 
 ## Reducers
 Reducers take in actions from the dispatch function and update the state according to the type and the payload. There is a single reducer for the entire store, segmented into each portion of state. Similar to actions, each component of the top level global state (currently only auth) has a reducer, and each of them are combined with the combineReducers Redux function to create the single global reducer. Each reducer (the subcomponents of the single overall reducer) defines an initial state for the portion of the global state it is responsible for updating and maintaining. A reducer is, at its core, a function that takes in a state and action and outputs a state. The auth reducer is partitioned by the action types.
