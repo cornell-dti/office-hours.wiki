@@ -36,6 +36,7 @@ Parameters: connect has four optional parameters, described in detail [here](htt
 - MapStateToProps is a function of type (state, ownProps?) => Object that takes in the global Redux state, and returns the object that is passed to the props with the spread operator. It is used to specify the exact pieces of the state need for the given component.   
 - mapDispatchToProps can also be a function, but preferably we use it as an Object that defines the actions that are used in the component. If actions are called separately, they simply return callbacks which are never themselves called and thus dispatch is never used. mapDispatchToProps incorporates the thunk middleware that makes the asynchronous actions useful. So if I wanted to use the updateUser action within a specific component, I would import it at the top, pass it in the mapDispatchToProps object to connect, and then call props.updateUser. 
 The function also takes a React component as the final parameter, in the form connect(mapStateToProps, mapDispatchToProps)(React Component). It works with functional and class-based components, because it simply returns a wrapper around them.   
+
 Returns: A wrapper React component that incorporates and passes the global Redux state to the subcomponent passed to it.   
 Runtime: Should be O(1) because only pieces of the state are touched and actions are passed directly, but depends on the underlying react-redux implementation.
 
