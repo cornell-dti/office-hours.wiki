@@ -50,6 +50,7 @@ This file's functions are primarily imported for the **SessionQuestion.tsx compo
 * question: FireOHQuestion -> The question, which has the properties that the question document has on the Firestore
 ### Returns: void
 ### Runtime: O(1) on the frontend
+### Side Effect: Writes to the Firestore database
 **What it does functionally**: This function is called when a TA or professor the student as Done for the question.
 
 **What it exactly does to the Firebase**: This updates the question document in both the questionSlots and questions collections with the new property of status: 'resolved'.
