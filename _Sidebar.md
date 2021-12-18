@@ -7,4 +7,4 @@
   - [ProductUpdates Component](./ProductUpdates-Component)
   - [CSVUploadView](./CSVUploadView-Component)
   - [Redux Global State](./Redux-Global-State)
-  - [Firebase Functions: sessionQuestion] (./sessionQuestion)
+  - [Firebase Functions: sessionQuestion](./sessionQuestion)
