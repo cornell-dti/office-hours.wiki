@@ -67,7 +67,7 @@ This file's functions are primarily imported for the **SessionQuestion.tsx compo
 * question: FireOHQuestion -> The question, which has the properties that the question document has on the Firestore
 ### Returns: void
 ### Runtime: O(1) on the frontend
-**What it does functionally**: This function is called when a student clicks on "Remove" for his or her question and proceeds to remove his or her question from the queue.
+**What it does functionally**: This function is currently **not in use**, and the removeQuestionByID function (see below) with similar function is used instead. This function is supposed to be called when a student clicks on "Remove" for his or her question and proceeds to remove his or her question from the queue. 
 
 **What it exactly does to the Firebase**: This updates the question document in both the questionSlots and questions collections with the new property of status: 'retracted'.
 
