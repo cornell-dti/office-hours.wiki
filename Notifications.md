@@ -2,16 +2,16 @@
 The QueueMeIn platform uses browser, text, and in-platform notifications to keep users up to date on the various changes with respect to their interactions on the platform. Its primary components are the backend notificationTracker, firebase functions that update the notificationWrapper state, and front end for sending and updating the client-side notifications.
 
 ## notificationTracker
-The notificationTracker is the back end representation of all the data necessary to store and communicate notifications on the client side. For each user, identified by their email, five pieces of data are stored.
-Id: the email that matches the user to whom the notifications belong
-lastSent: the timestamp for the last time the client side sent browser notifications to the user so that new notifications can be calculated from created time
-notificationList: the firebase list (javascript array) of notifications containing the following field
-createdAt: the timestamp when the notification was created
-message: the text of the notification
-subtitle: the subtitle of the notification
-title: the title of the notification
-notifications: the timestamp of the last time the user checked notifications so that unread notifications can be marked
-productUpdates: the timestamp of the last time the user checked product updates so that unread product updates can be marked
+The notificationTracker is the back end representation of all the data necessary to store and communicate notifications on the client side. For each user, identified by their email, five pieces of data are stored.   
+Id: the email that matches the user to whom the notifications belong   
+lastSent: the timestamp for the last time the client side sent browser notifications to the user so that new notifications can be calculated from created time   
+notificationList: the firebase list (javascript array) of notifications containing the following field   
+createdAt: the timestamp when the notification was created   
+message: the text of the notification   
+subtitle: the subtitle of the notification   
+title: the title of the notification   
+notifications: the timestamp of the last time the user checked notifications so that unread notifications can be marked   
+productUpdates: the timestamp of the last time the user checked product updates so that unread product updates can be marked   
 
 ## Firebase functions
 Three of five firebase functions in use at the time of writing this are either entirely or partially composed of notification updating logic. By checking and updating notifications in the back end, the client does not have to be responsible for pulling and comparing data. Because firebase functions do not take traditional parameters (they depend on the type of function, but these are either create or update event handlers that thus, for the former, take a snapshot of the data at creation or, for the latter, a snapshot of before the change and after. Thus, I will only provide an estimate of the run time, and because this is notification-focused I will only be evaluating the parts of the firebase functions relevant to notification updating.
