@@ -51,31 +51,31 @@ This state is a type of `TaAnnouncement[]` which stores the list of current anno
 * Returns: void 
 * This function is triggered whenever a TA / professor edits the current announcement. It sets the input text as the `announcementContent` value. 
 
-### onClickCancelButton 
+#### onClickCancelButton 
 
 * Parameters: None 
 * Runtime: O(1) 
 * Returns: void 
 * This function is triggered when the cancel button is clicked while a TA / professor was inputting a new announcement. It sets the `announcementContent` back to an empty string and collapses the entire body. 
 
-### onClickPostButton 
+#### onClickPostButton 
 
 * Parameters: None 
 * Runtime: O(n) where n is the number of current announcements 
 * Returns: void 
 * This function is triggered when a TA / professor clicks on the post button for posting a new announcement. It triggers the backend function `addTaAnnouncement` and successfully adds a new announcement. 
 
-### deleteAnnouncement 
+#### deleteAnnouncement 
 * Parameters: `announcement` of type `string`, `uploadTime` of type `FireTimeStamp` 
 * Runtime: O(n) where n is the number of current announcements 
 * Returns: void 
 * This function is triggered when a TA / professor deletes an announcement. It triggers the backend function `deleteTaAnnouncement` and successfully deletes the announcement. 
 
-### getTimeDifference 
+#### getTimeDifference 
 * Parameters: `announcement` of type `TaAnnouncement` 
 * Runtime: O(1) 
 * Returns: number 
 * This function returns the time difference between the current time and when the announcement was posted. 
 
-### useEffect 
+#### useEffect 
 * The useEffect sets the `taAnnouncements` 
